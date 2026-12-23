@@ -2,7 +2,7 @@
 
 Randy Nene's multidisciplinary personal design portfolio (UX/UI, product, graphic design and developing frontend work). Product owner and final approver: Randy Nene.
 
-**Status:** Step 4 / EP-01 foundation. The Next.js scaffold and approved documentation are in place; no features are implemented and no checks are claimed. The create-next-app starter page, Geist fonts and starter assets are intentionally retained until frontend development. This repository is intended to be public: commit nothing confidential, and keep private reference assets outside version control.
+**Status:** Step 4 / EP-01 foundation. The Next.js scaffold and approved documentation are in place; no features are implemented and no checks are claimed. The create-next-app starter page and starter assets are intentionally retained until frontend development (Geist fonts were replaced by the approved Space Grotesk and Inter at EP-02 Step 5.4). This repository is intended to be public: commit nothing confidential, and keep private reference assets outside version control.
 
 ## Tech stack
 
