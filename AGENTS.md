@@ -57,5 +57,5 @@ Merge to `develop` or `main`, deployment, remote creation, destructive operation
 - Never use production data in tests. Follow least privilege and server-side validation.
 - The repository is **public**: everything committed must be suitable for public view. Do not commit the mockup, portraits, résumé files, private asset links or unapproved former-employer/client material; keep private reference assets outside version control.
 - UI labels: use **Start a Project** and **Request My Résumé** exactly.
-- The create-next-app starter page, Geist fonts and starter assets are intentionally retained until frontend development; do not remove them outside an approved EP-02/EP-03 task.
+- The create-next-app starter page and starter assets are intentionally retained until frontend development; do not remove them outside an approved EP-02/EP-03 task. (Geist fonts were replaced by Space Grotesk and Inter in approved EP-02 Step 5.4.)
 - Do not touch the existing `rn-designs` repository unless explicitly approved.
