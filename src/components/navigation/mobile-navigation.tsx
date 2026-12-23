@@ -82,8 +82,12 @@ function MobileNavigation({
         </SheetHeader>
         <nav aria-label="Main" className="px-5">
           <ul className="flex flex-col gap-1">
-            {items.map((item) => (
-              <li key={item.href}>
+            {items.map((item, index) => (
+              <li
+                key={item.href}
+                data-slide="next"
+                style={{ animationDelay: `${120 + index * 60}ms` }}
+              >
                 <NavigationLink
                   href={item.href}
                   variant="block"

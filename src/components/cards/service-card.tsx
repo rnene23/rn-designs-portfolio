@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,8 @@ type ServiceCardProps = {
   icon: LucideIcon;
   title: string;
   description: string;
+  /** Optional list of the disciplines in this group (Step 6.5). */
+  items?: readonly ReactNode[];
   /** Optional detail link; the whole card becomes one link. */
   href?: string;
   /** Heading element for the title. Default h3. */
@@ -24,6 +27,7 @@ function ServiceCard({
   icon: Icon,
   title,
   description,
+  items,
   href,
   headingLevel: Heading = "h3",
   className,
@@ -38,7 +42,11 @@ function ServiceCard({
         className,
       )}
     >
-      <Icon aria-hidden="true" className="size-8 text-accent-text" strokeWidth={1.5} />
+      <Icon
+        aria-hidden="true"
+        className="size-8 text-accent-text"
+        strokeWidth={1.5}
+      />
       <Heading className="text-h4">
         {href ? (
           <Link
@@ -52,6 +60,22 @@ function ServiceCard({
         )}
       </Heading>
       <p className="text-muted-foreground">{description}</p>
+      {items && items.length > 0 && (
+        <ul role="list" className="mt-1 flex flex-col gap-2">
+          {items.map((item, index) => (
+            <li
+              key={index}
+              className="flex items-center gap-3 font-heading font-medium"
+            >
+              <span
+                aria-hidden="true"
+                className="h-0.5 w-4 shrink-0 bg-accent-text"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }

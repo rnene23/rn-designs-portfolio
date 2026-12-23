@@ -23,6 +23,14 @@ supabase/.branches/
 # private design reference (owner decision 22 Dec 2026: never commit)
 /docs/design-reference/
 
+# Recova progression stage images (derived from the private mockup):
+# local only until the owner approves publishing them (23 Dec 2026)
+/public/images/progression/recova/
+
+# Owner portrait (from docs/design-reference/my-photo.png): portraits are
+# never committed to this public repository (AGENTS.md). Local only.
+/public/images/portrait/
+
 # local assistant settings
 .claude/settings.local.json
 

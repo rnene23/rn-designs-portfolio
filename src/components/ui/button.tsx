@@ -30,6 +30,12 @@ const buttonVariants = cva(
         /** Secondary call to action (Request My Résumé); inverts on hover. */
         outline:
           "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background aria-expanded:bg-foreground aria-expanded:text-background",
+        /** High-contrast pill on light surfaces (header Start a Project). */
+        inverse:
+          "border-inverse bg-inverse text-inverse-foreground hover:bg-inverse/85",
+        /** Outline for use on an inverse band (final CTA). */
+        "inverse-outline":
+          "border-inverse-foreground bg-transparent text-inverse-foreground hover:bg-inverse-foreground hover:text-inverse",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary/80",
         ghost:

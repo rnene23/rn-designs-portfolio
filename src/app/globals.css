@@ -84,16 +84,27 @@
   --color-scrim-muted: var(--scrim-muted);
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
+  /* Bento tiles (homepage wireframe): a high-contrast "inverse" tile and
+   * its text colours. bg-inverse, text-inverse-foreground, text-inverse-muted. */
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
 
-  /* Font roles. --font-inter / --font-space-grotesk come from next/font
+  /* Tile shape and elevation: rounded-tile (28px), rounded-panel (36px),
+   * shadow-tile (soft drop shadow, themed). */
+  --radius-tile: 1.75rem;
+  --radius-panel: 2.25rem;
+  --shadow-tile: var(--tile-shadow);
+
+  /* Font roles. --font-inter / --font-google-sans-flex come from next/font
    * (src/app/layout.tsx) and include metric-adjusted fallbacks.
    *   font-sans     Inter — body text and UI (Tailwind/shadcn default)
-   *   font-heading  Space Grotesk — headings (shadcn name)
-   *   font-display  Space Grotesk — display/hero text
+   *   font-heading  Google Sans Flex — headings (shadcn name)
+   *   font-display  Google Sans Flex — display/hero text
    * font-mono keeps Tailwind's default system monospace stack. */
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
-  --font-display: var(--font-space-grotesk);
+  --font-heading: var(--font-google-sans-flex);
+  --font-display: var(--font-google-sans-flex);
 
   /* Type scale: text-display, text-h1…h4, text-body, text-caption,
    * text-button. Each utility sets size, line height, letter spacing and
@@ -119,7 +130,8 @@
   --text-h4--line-height: 1.3;
   --text-h4--letter-spacing: -0.005em;
   --text-h4--font-weight: 600;
-  --text-body: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+  /* 15px at every width (owner, 23 Dec 2026: description text 15px). */
+  --text-body: 0.9375rem;
   --text-body--line-height: 1.6;
   --text-body--letter-spacing: 0em;
   --text-body--font-weight: 400;
@@ -237,6 +249,12 @@
   --scrim: var(--rn-black);
   --scrim-foreground: var(--rn-paper);
   --scrim-muted: var(--rn-neutral-300);
+  /* Inverse tile: black on the paper page. */
+  --inverse: var(--rn-black);
+  --inverse-foreground: var(--rn-paper);
+  --inverse-muted: var(--rn-neutral-300);
+  --tile-shadow: 0 1.5rem 3rem -1.75rem
+    color-mix(in srgb, var(--rn-black) 40%, transparent);
   --chart-1: var(--rn-lime-700);
   --chart-2: var(--rn-black);
   --chart-3: var(--rn-neutral-600);
@@ -273,6 +291,13 @@
   --scrim: var(--rn-black);
   --scrim-foreground: var(--rn-paper);
   --scrim-muted: var(--rn-neutral-300);
+  /* Inverse tile: a raised dark grey, so it stays distinct from the black
+   * page and the surface tiles; lime and paper text keep their contrast. */
+  --inverse: var(--rn-neutral-800);
+  --inverse-foreground: var(--rn-paper);
+  --inverse-muted: var(--rn-neutral-300);
+  --tile-shadow: 0 1.5rem 3rem -1.75rem
+    color-mix(in srgb, black 80%, transparent);
   --chart-1: var(--rn-lime);
   --chart-2: var(--rn-paper);
   --chart-3: var(--rn-neutral-400);
@@ -452,5 +477,279 @@
       transition-delay: 0s !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* 6. Motion (docs/MOTION-SPEC.md; homepage motion pass) --------------------
+ * Principles: motion enhances, content never depends on it. Effects run only
+ * when the visitor allows motion (prefers-reduced-motion: no-preference);
+ * otherwise content is static and immediately visible. Hover lifts apply
+ * only to devices that really hover (hover: hover), so taps never leave a
+ * tile "stuck" lifted. Entrances animate the independent `translate`,
+ * `scale` and `opacity` properties (never `transform`), so they compose
+ * with the 3D tilts.
+ *
+ *   data-enter         load entrance (rise + fade), stagger: --enter-index
+ *   data-enter="pop"   small scale pop (the headline's lime full stop)
+ *   data-reveal        one-shot scroll reveal, driven by ScrollReveal (GSAP
+ *                      ScrollTrigger) through opacity and --reveal-y;
+ *                      revealed elements get data-revealed
+ *   data-slide         one-shot slide-in on mount (tab panels, pills)
+ *   .hero-cluster      3D tilt of the hero tiles (lg+), follows --tilt-x/y
+ *                      eased by HeroTilt (GSAP); tiles lift on hover
+ *   .work-tile         Selected work fan-out (--lean); straightens on hover
+ *   .scroll-progress   lime reading-progress line in the floating header
+ *   html[data-scrolled] header gains elevation (ScrollState); the header
+ *                      always stays visible
+ * GSAP: ScrollReveal, Magnetic, HeroTilt. Motion: case-study carousel.
+ */
+@keyframes rn-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes rn-pop {
+  0% {
+    scale: 0;
+  }
+  60% {
+    scale: 1.35;
+  }
+}
+
+@keyframes rn-slide-in {
+  from {
+    opacity: 0;
+    translate: var(--slide-from, 0 1rem);
+  }
+}
+
+@keyframes rn-flow-node {
+  from {
+    opacity: 0;
+    scale: 0.82;
+  }
+}
+
+@keyframes rn-flow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes rn-flow-pulse {
+  from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes rn-art-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    rotate: -8deg;
+  }
+}
+
+@keyframes rn-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Sticky header: in-page jumps (skip link, anchors) land below it. */
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+.scroll-progress {
+  scale: 0 1;
+  transform-origin: left center;
+}
+
+/* User-flow sitemap (progression-flow.tsx): complete and static by
+ * default; the travelling pulse is hidden unless motion is allowed. */
+.flow-pulse {
+  opacity: 0;
+}
+.flow-node,
+.flow-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.flow-edge-dashed {
+  stroke-dasharray: 14 10;
+}
+
+/* Final CTA glow (Spotlight sets --spot-x/--spot-y/--spot-o, mouse only). */
+.cta-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    28rem circle at var(--spot-x, 80%) var(--spot-y, 100%),
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 70%
+  );
+  opacity: var(--spot-o, 0);
+  transition: opacity var(--duration-medium) ease-out;
+}
+
+/* ScrollReveal tweens --reveal-y (0 without JavaScript). */
+[data-reveal] {
+  translate: 0 var(--reveal-y, 0);
+}
+
+/* Header pill elevation once the page has scrolled (no motion needed). */
+html[data-scrolled] header[data-variant="floating"] [data-slot="container"] {
+  box-shadow: 0 1.25rem 2.5rem -1.25rem color-mix(in srgb, black 35%, transparent);
+}
+
+/* Theme switch circular reveal (theme-switch.tsx): the script animates the
+ * new snapshot's clip-path; the default cross-fade is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-enter] {
+    animation: rn-rise var(--duration-slow) var(--motion-ease-emphasized) backwards;
+    animation-delay: calc(80ms + var(--enter-index, 0) * 90ms);
+  }
+  [data-enter="pop"] {
+    display: inline-block;
+    animation-name: rn-pop;
+    animation-duration: var(--duration-medium);
+    animation-delay: 650ms;
+  }
+
+  [data-slide] {
+    animation: rn-slide-in var(--duration-medium) var(--motion-ease-emphasized) backwards;
+  }
+  [data-slide="next"] {
+    --slide-from: 2rem 0;
+  }
+  [data-slide="up"] {
+    --slide-from: 0 1rem;
+  }
+
+  /* Services bento: the open tile's illustration pops in. */
+  .service-art {
+    transform-origin: 70% 40%;
+    animation: rn-art-in 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms backwards;
+  }
+
+  /* User flow: nodes pop in by step, connectors draw towards the next node,
+   * then a lime pulse runs along each connector twice and stops.
+   * data-flow-state="idle" on an ancestor holds the sequence. */
+  .flow-node,
+  .flow-arrow {
+    animation: rn-flow-node var(--duration-medium) var(--motion-ease-emphasized) backwards;
+    animation-delay: calc(var(--step, 0) * 240ms);
+  }
+  /* Arrowheads arrive as their line finishes drawing. */
+  .flow-arrow-head {
+    animation-delay: calc(var(--step, 0) * 240ms + 260ms);
+  }
+  .flow-edge {
+    stroke-dasharray: 1;
+    animation: rn-flow-draw 520ms var(--motion-ease-emphasized) backwards;
+    animation-delay: calc(var(--step, 0) * 240ms - 200ms);
+  }
+  .flow-edge-dashed {
+    animation: rn-flow-node var(--duration-medium) ease-out backwards;
+    animation-delay: calc(var(--step, 0) * 240ms);
+  }
+  .flow-pulse {
+    opacity: 1;
+    stroke-dasharray: 0.1 1;
+    stroke-dashoffset: 0.1;
+    animation: rn-flow-pulse 1.4s ease-in-out 2 forwards;
+    animation-delay: calc(1.9s + var(--step, 0) * 160ms);
+  }
+  [data-flow-state="idle"] :is(.flow-node, .flow-arrow, .flow-edge, .flow-edge-dashed, .flow-pulse) {
+    animation-play-state: paused;
+  }
+
+  /* Progression dividers draw downwards once the composite is revealed. */
+  html[data-reveal-ready] .progression-divider {
+    transform-origin: top;
+    transition: scale var(--duration-cinematic) var(--motion-ease-emphasized) 250ms;
+  }
+  html[data-reveal-ready] [data-reveal]:not([data-revealed]) .progression-divider {
+    scale: 1 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: rn-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .work-tile {
+    transition: transform var(--duration-medium) var(--motion-ease-emphasized);
+  }
+  .tile-hover {
+    transition:
+      translate var(--duration-regular) var(--motion-ease-emphasized),
+      box-shadow var(--duration-regular) var(--motion-ease-emphasized);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile-hover:hover {
+    translate: 0 -0.25rem;
+    box-shadow: 0 2rem 3.5rem -2rem color-mix(in srgb, black 45%, transparent);
+  }
+  .work-tile:hover {
+    transform: translateY(-0.375rem);
+  }
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .hero-cluster {
+    transform-style: preserve-3d;
+    transform: rotateX(calc(26deg - var(--tilt-y, 0) * 6deg))
+      rotateY(calc(var(--tilt-x, 0) * 6deg)) rotateZ(-13deg) scale(0.84);
+    /* No transition: HeroTilt eases the variables with GSAP. */
+  }
+  .hero-cluster > * {
+    transition:
+      translate var(--duration-regular) var(--motion-ease-emphasized),
+      box-shadow var(--duration-regular) var(--motion-ease-emphasized);
+  }
+
+  .work-tile {
+    transform: rotateY(var(--lean, 0deg));
+  }
+  .work-tile:focus-within {
+    transform: rotateY(0deg) translateY(-0.75rem) scale(1.02);
+  }
+}
+
+@media (width >= 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-cluster > *:hover {
+    translate: 0 0 2.5rem;
+    box-shadow: 0 2.5rem 3rem -1.5rem color-mix(in srgb, black 40%, transparent);
+  }
+  .work-tile:hover {
+    transform: rotateY(0deg) translateY(-0.75rem) scale(1.02);
   }
 }

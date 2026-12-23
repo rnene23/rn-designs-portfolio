@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,9 @@ type ProcessCardProps = {
   as?: "li" | "div";
   /** Heading element for the title. Default h3. */
   headingLevel?: "h3" | "h4";
+  /** One-shot scroll reveal (data-reveal, ScrollReveal). */
+  reveal?: boolean;
+  style?: React.CSSProperties;
   className?: string;
 };
 
@@ -30,18 +34,29 @@ function ProcessCard({
   description,
   as: Comp = "li",
   headingLevel: Heading = "h3",
+  reveal = false,
+  style,
   className,
 }: ProcessCardProps) {
   return (
-    <Comp data-slot="process-card" className={cn("flex flex-col gap-3", className)}>
+    <Comp
+      data-slot="process-card"
+      data-reveal={reveal ? "" : undefined}
+      style={style}
+      className={cn("flex flex-col gap-3", className)}
+    >
       <div className="flex items-center gap-3">
         {Icon && (
-          <Icon aria-hidden="true" className="size-8 text-accent-text" strokeWidth={1.5} />
+          <Icon
+            aria-hidden="true"
+            className="size-8 text-accent-text"
+            strokeWidth={1.5}
+          />
         )}
         {step !== undefined && (
           <span
             aria-hidden="true"
-            className="font-display text-caption font-semibold text-muted-foreground tabular-nums"
+            className="font-display text-caption font-semibold text-accent-text tabular-nums"
           >
             {String(step).padStart(2, "0")}
           </span>

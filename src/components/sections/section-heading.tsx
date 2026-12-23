@@ -47,6 +47,7 @@ function SectionHeading({
       className={cn("layout-grid items-end gap-y-4", className)}
     >
       <div
+        data-reveal=""
         className={cn(
           "col-span-full flex flex-col gap-3",
           split ? "lg:col-span-7" : "lg:col-span-8",
@@ -61,6 +62,7 @@ function SectionHeading({
       </div>
       {description && (
         <p
+          data-reveal=""
           className={cn(
             "col-span-full max-w-prose-width text-muted-foreground",
             split ? "md:col-span-6 lg:col-span-4 lg:col-start-9" : "md:col-span-6 lg:col-span-6",

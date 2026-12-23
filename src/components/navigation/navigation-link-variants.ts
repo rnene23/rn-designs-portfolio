@@ -6,8 +6,11 @@ import { cva } from "class-variance-authority";
  */
 export const navigationLinkVariants = cva(
   [
-    "rounded-sm text-foreground underline-offset-8 transition-colors duration-(--duration-fast)",
-    "decoration-2 hover:underline hover:decoration-muted-foreground",
+    // The underline is always present but transparent, so hover can fade it
+    // in and slide it up (offset 10px → 6px) instead of snapping on.
+    "rounded-sm text-foreground underline decoration-transparent decoration-2 underline-offset-[10px]",
+    "transition-[color,text-decoration-color,text-underline-offset] duration-(--duration-regular) ease-emphasized",
+    "hover:decoration-muted-foreground hover:underline-offset-[6px]",
     // Current page: persistent underline in the accent text colour. The
     // state is also exposed as aria-current, so it never relies on colour.
     "aria-[current=page]:underline aria-[current=page]:decoration-accent-text",

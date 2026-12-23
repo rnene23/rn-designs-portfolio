@@ -1,4 +1,11 @@
-import { CssVarValue, ColorSwatch, ContrastTable, LayoutReadout, TypeSpecimen, UtilityValue } from "./live-tokens";
+import {
+  CssVarValue,
+  ColorSwatch,
+  ContrastTable,
+  LayoutReadout,
+  TypeSpecimen,
+  UtilityValue,
+} from "./live-tokens";
 import { MotionDemo } from "./motion-demo";
 import { Example, Group, Subsection } from "./showcase-ui";
 import { ThemeStatus } from "./theme-status";
@@ -45,10 +52,25 @@ const semanticColours = [
 ] as const;
 
 const primitives = [
-  "rn-black", "rn-paper", "rn-lime", "rn-white",
-  "rn-neutral-100", "rn-neutral-200", "rn-neutral-300", "rn-neutral-400", "rn-neutral-500",
-  "rn-neutral-600", "rn-neutral-700", "rn-neutral-800", "rn-neutral-850", "rn-neutral-900",
-  "rn-lime-700", "rn-red-400", "rn-red-700", "rn-green-400", "rn-green-700",
+  "rn-black",
+  "rn-paper",
+  "rn-lime",
+  "rn-white",
+  "rn-neutral-100",
+  "rn-neutral-200",
+  "rn-neutral-300",
+  "rn-neutral-400",
+  "rn-neutral-500",
+  "rn-neutral-600",
+  "rn-neutral-700",
+  "rn-neutral-800",
+  "rn-neutral-850",
+  "rn-neutral-900",
+  "rn-lime-700",
+  "rn-red-400",
+  "rn-red-700",
+  "rn-green-400",
+  "rn-green-700",
 ] as const;
 
 const contrastPairs = [
@@ -111,14 +133,27 @@ export function Foundations() {
         title="Colour"
         description="Semantic tokens are what components use; they change with the theme. Primitives are the raw palette and are never used directly in components."
       >
-        <Example label="Semantic tokens (current theme)" contentClassName="block">
-          <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="semantic-swatches">
+        <Example
+          label="Semantic tokens (current theme)"
+          contentClassName="block"
+        >
+          <ul
+            className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
+            data-testid="semantic-swatches"
+          >
             {semanticColours.map((colour) => (
-              <ColorSwatch key={colour.token} token={colour.token} use={colour.use} />
+              <ColorSwatch
+                key={colour.token}
+                token={colour.token}
+                use={colour.use}
+              />
             ))}
           </ul>
         </Example>
-        <Example label="Primitives (theme-independent)" contentClassName="block">
+        <Example
+          label="Primitives (theme-independent)"
+          contentClassName="block"
+        >
           <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             {primitives.map((token) => (
               <ColorSwatch key={token} token={token} />
@@ -148,27 +183,47 @@ export function Foundations() {
       <Subsection
         id="typography"
         title="Typography"
-        description="Space Grotesk for display and headings, Inter for body and UI. Sizes are fluid between 390px and 1440px; resize the window to watch the computed values change."
+        description="Google Sans Flex for display and headings, Inter for body and UI. Sizes are fluid between 390px and 1440px; resize the window to watch the computed values change."
       >
         <div className="flex flex-col gap-6">
-          <TypeSpecimen utility="text-display" label="Display, Space Grotesk" family="font-display">
+          <TypeSpecimen
+            utility="text-display"
+            label="Display, Google Sans Flex"
+            family="font-display"
+          >
             Designing digital experiences that work.
           </TypeSpecimen>
-          <TypeSpecimen utility="text-h1" label="Heading 1" family="font-heading">
+          <TypeSpecimen
+            utility="text-h1"
+            label="Heading 1"
+            family="font-heading"
+          >
             Sample heading one
           </TypeSpecimen>
-          <TypeSpecimen utility="text-h2" label="Heading 2" family="font-heading">
+          <TypeSpecimen
+            utility="text-h2"
+            label="Heading 2"
+            family="font-heading"
+          >
             Sample heading two
           </TypeSpecimen>
-          <TypeSpecimen utility="text-h3" label="Heading 3" family="font-heading">
+          <TypeSpecimen
+            utility="text-h3"
+            label="Heading 3"
+            family="font-heading"
+          >
             Sample heading three
           </TypeSpecimen>
-          <TypeSpecimen utility="text-h4" label="Heading 4" family="font-heading">
+          <TypeSpecimen
+            utility="text-h4"
+            label="Heading 4"
+            family="font-heading"
+          >
             Sample heading four
           </TypeSpecimen>
           <TypeSpecimen utility="text-body" label="Body, Inter">
-            Sample body text. Design with purpose, built for impact. Long-form text is set at a
-            comfortable size with generous line height.
+            Sample body text. Design with purpose, built for impact. Long-form
+            text is set at a comfortable size with generous line height.
           </TypeSpecimen>
           <TypeSpecimen utility="text-caption" label="Caption, Inter">
             Sample caption text for labels and supporting detail.
@@ -187,16 +242,26 @@ export function Foundations() {
         <Example label="4px scale" contentClassName="block">
           <ul className="flex flex-col gap-2" data-testid="spacing-scale">
             {spacingSteps.map((step) => (
-              <li key={step.step} className="flex items-center gap-4 text-caption">
+              <li
+                key={step.step}
+                className="flex items-center gap-4 text-caption"
+              >
                 <span className="w-24 shrink-0 text-muted-foreground">
-                  <code className="text-foreground">{step.step}</code> · {step.px}px
+                  <code className="text-foreground">{step.step}</code> ·{" "}
+                  {step.px}px
                 </span>
-                <span aria-hidden="true" className={`h-3 rounded-sm bg-foreground ${step.className}`} />
+                <span
+                  aria-hidden="true"
+                  className={`h-3 rounded-sm bg-foreground ${step.className}`}
+                />
               </li>
             ))}
           </ul>
         </Example>
-        <Example label="Layout spacing tokens (current breakpoint)" contentClassName="grid gap-3 sm:grid-cols-2">
+        <Example
+          label="Layout spacing tokens (current breakpoint)"
+          contentClassName="grid gap-3 sm:grid-cols-2"
+        >
           {[
             ["--page-padding", "px-page-padding · page side padding"],
             ["--gutter", "gap-gutter · column gutter"],
@@ -221,13 +286,23 @@ export function Foundations() {
       >
         <Example label="Radius scale">
           <p className="w-full text-caption">
-            <code className="font-semibold">--radius</code> <CssVarValue name="--radius" />
+            <code className="font-semibold">--radius</code>{" "}
+            <CssVarValue name="--radius" />
           </p>
           {radii.map((radius) => (
-            <div key={radius.className} className="flex flex-col gap-2 text-caption">
-              <span aria-hidden="true" className={`size-20 border-2 border-foreground bg-muted ${radius.className}`} />
+            <div
+              key={radius.className}
+              className="flex flex-col gap-2 text-caption"
+            >
+              <span
+                aria-hidden="true"
+                className={`size-20 border-2 border-foreground bg-muted ${radius.className}`}
+              />
               <code className="font-semibold">{radius.className}</code>
-              <UtilityValue selector={`.${radius.className}`} property="border-radius" />
+              <UtilityValue
+                selector={`.${radius.className}`}
+                property="border-radius"
+              />
               <span className="text-muted-foreground">{radius.use}</span>
             </div>
           ))}
@@ -240,7 +315,11 @@ export function Foundations() {
         description="4 columns below 768px, 8 to 1023px, 12 from 1024px. Resize the window to see the grid and the readout change."
       >
         <LayoutReadout />
-        <div aria-hidden="true" className="layout-grid" data-testid="grid-overlay">
+        <div
+          aria-hidden="true"
+          className="layout-grid"
+          data-testid="grid-overlay"
+        >
           {Array.from({ length: 12 }, (_, i) => (
             <div
               key={i}
@@ -254,14 +333,31 @@ export function Foundations() {
             </div>
           ))}
         </div>
-        <div className="layout-grid gap-y-4 text-caption" data-testid="grid-spans">
-          <div className="col-span-full rounded-sm border border-input p-3">col-span-full</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-6">col-span-4 lg:col-span-6</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-6">col-span-4 lg:col-span-6</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">col-span-4 lg:col-span-3</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">col-span-4 lg:col-span-3</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">col-span-4 lg:col-span-3</div>
-          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">col-span-4 lg:col-span-3</div>
+        <div
+          className="layout-grid gap-y-4 text-caption"
+          data-testid="grid-spans"
+        >
+          <div className="col-span-full rounded-sm border border-input p-3">
+            col-span-full
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-6">
+            col-span-4 lg:col-span-6
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-6">
+            col-span-4 lg:col-span-6
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">
+            col-span-4 lg:col-span-3
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">
+            col-span-4 lg:col-span-3
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">
+            col-span-4 lg:col-span-3
+          </div>
+          <div className="col-span-4 rounded-sm border border-input p-3 lg:col-span-3">
+            col-span-4 lg:col-span-3
+          </div>
         </div>
       </Subsection>
 
